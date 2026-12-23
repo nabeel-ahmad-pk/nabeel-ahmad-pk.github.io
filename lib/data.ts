@@ -13,9 +13,8 @@ export const profile = {
   location: "Lahore, Pakistan",
   email: "nahmadbeel13@gmail.com",
   phone: "+92 336 4300564",
-  github: "https://github.com/nahmad-cc",
-  // Set a verified LinkedIn URL here to show the link. It stays hidden while null.
-  linkedin: null as string | null,
+  github: "https://github.com/nabeel-ahmad-pk",
+  linkedin: "https://www.linkedin.com/in/nahmad13/" as string | null,
   availability: {
     // Configurable: change to false to show "SELECT PROJECTS ONLY".
     open: true,
