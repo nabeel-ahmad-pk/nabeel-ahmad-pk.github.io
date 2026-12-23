@@ -116,7 +116,7 @@ function meta(str) {
   text(str, { size: 8.2, color: MUTED, gap: 12 });
 }
 
-function bullet(str, { size = 8.7, gap = 11.5 } = {}) {
+function bullet(str, { size = 8.7, gap = 11.5, url = null } = {}) {
   const indent = 12;
   const lines = wrap(str, roman, size, WIDTH - indent);
   ensure(lines.length * gap + 2);
@@ -124,6 +124,7 @@ function bullet(str, { size = 8.7, gap = 11.5 } = {}) {
   lines.forEach((line, i) => {
     ensure(gap);
     page.drawText(line, { x: M + indent, y: y - size, size, font: roman, color: INK });
+    if (url) addLink(M + indent, y - size, roman.widthOfTextAtSize(line, size), size, url);
     y -= i === lines.length - 1 ? gap : gap - 0.6;
   });
 }
@@ -140,9 +141,9 @@ page.drawText("SENIOR SOFTWARE ENGINEER  |  FULL STACK (NEXT.JS, NODE.JS, PYTHON
 });
 y -= 16;
 
-// Contact row: location | phone | clickable email | clickable GitHub
+// Contact row: location | phone | clickable email | clickable GitHub | clickable LinkedIn
 {
-  const size = 8.5;
+  const size = 8.2;
   const baseline = y - size;
   let x = M;
   const drawPlain = (str) => {
@@ -159,7 +160,9 @@ y -= 16;
   drawPlain("Lahore, Pakistan  |  +92 336 4300564  |  ");
   drawLink("nahmadbeel13@gmail.com", "mailto:nahmadbeel13@gmail.com");
   drawPlain("  |  ");
-  drawLink("github.com/nahmad-cc", "https://github.com/nahmad-cc");
+  drawLink("github.com/nabeel-ahmad-pk", "https://github.com/nabeel-ahmad-pk");
+  drawPlain("  |  ");
+  drawLink("linkedin.com/in/nahmad13", "https://www.linkedin.com/in/nahmad13/");
   y -= 14;
 }
 
@@ -243,12 +246,13 @@ text("University of Gujrat, Lahore Sub Campus  |  October 2017 – December 2021
 
 // ---------- Certifications ----------
 heading("Certifications");
+const BADGES = "https://www.cloudskillsboost.google/public_profiles/e835a3e6-75ae-4128-bb7e-b9d108a5e938/badges";
 [
-  "Google Cloud Computing: Cloud Computing Fundamentals — February 2024",
-  "Google Cloud Computing: Infrastructure in Google Cloud — February 2024",
-  "Google Cloud Computing: Networking — February 2024",
-  "Web and Mobile Application Development, Corvit Systems — January 2021 – June 2021",
-].forEach((b) => bullet(b));
+  ["Google Cloud Computing: Cloud Computing Fundamentals — February 2024", `${BADGES}/7946235`],
+  ["Google Cloud Computing: Infrastructure in Google Cloud — February 2024", `${BADGES}/7949712`],
+  ["Google Cloud Computing: Networking — February 2024", `${BADGES}/7950932`],
+  ["Web and Mobile Application Development, Corvit Systems — January 2021 – June 2021", null],
+].forEach(([b, url]) => bullet(b, { url }));
 
 // ---------- Languages ----------
 heading("Languages");
