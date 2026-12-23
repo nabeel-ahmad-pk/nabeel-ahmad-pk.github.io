@@ -16,8 +16,8 @@ const token = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN;
 const remote =
   process.env.PAGES_REMOTE ??
   (token
-    ? `https://x-access-token:${token}@github.com/nahmad-cc/portfolio.git`
-    : "https://github.com/nahmad-cc/portfolio.git");
+    ? `https://x-access-token:${token}@github.com/nabeel-ahmad-pk/nabeel-ahmad-pk.github.io.git`
+    : "https://github.com/nabeel-ahmad-pk/nabeel-ahmad-pk.github.io.git");
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "portfolio-pages-"));
 fs.cpSync(out, tmp, { recursive: true });
 
@@ -31,14 +31,14 @@ try {
     "-c",
     "user.name=Nabeel Ahmad",
     "-c",
-    "user.email=nahmad-cc@users.noreply.github.com",
+    "user.email=nabeel-ahmad-pk@users.noreply.github.com",
     "commit",
     "-q",
     "-m",
     `Deploy static site (${commit})`,
   ]);
   git(["push", "-q", "--force", remote, "gh-pages"]);
-  console.log("Published to gh-pages on https://github.com/nahmad-cc/portfolio");
+  console.log("Published to gh-pages on https://github.com/nabeel-ahmad-pk/nabeel-ahmad-pk.github.io");
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });
 }

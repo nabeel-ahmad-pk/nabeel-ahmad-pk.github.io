@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:pages": "NEXT_PUBLIC_BASE_PATH=/portfolio NEXT_PUBLIC_SITE_URL=https://nahmad-cc.github.io/portfolio next build",
+    "build:pages": "NEXT_PUBLIC_BASE_PATH= NEXT_PUBLIC_SITE_URL=https://nabeel-ahmad-pk.github.io next build",
     "deploy:pages": "npm run build:pages && node scripts/deploy-pages.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",

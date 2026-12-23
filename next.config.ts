@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
 // Static export for GitHub Pages. The site lives at
-// https://nahmad-cc.github.io/portfolio/, so assets need the /portfolio prefix.
-// Set NEXT_PUBLIC_BASE_PATH to "" when serving from a custom domain root.
+// https://nabeel-ahmad-pk.github.io/ (user site root), so the base path is empty.
+// Set NEXT_PUBLIC_BASE_PATH to "/portfolio" only for a project site.
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
