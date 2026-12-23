@@ -1,0 +1,38 @@
+{
+  "name": "nabeel-ahmad-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:pages": "NEXT_PUBLIC_BASE_PATH=/portfolio NEXT_PUBLIC_SITE_URL=https://nahmad-cc.github.io/portfolio next build",
+    "deploy:pages": "npm run build:pages && node scripts/deploy-pages.mjs",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "cv": "node scripts/make-cv.mjs",
+    "og": "node scripts/make-og.mjs"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.8.2",
+    "framer-motion": "^12.23.24",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.11",
+    "lucide-react": "^0.552.0",
+    "next": "16.5.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.16",
+    "@types/node": "^24.9.2",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@types/three": "^0.187.0",
+    "pdf-lib": "^1.17.1",
+    "sharp": "^0.34.4",
+    "tailwindcss": "^4.1.16",
+    "typescript": "^5.9.3"
+  }
+}
