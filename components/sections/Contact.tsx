@@ -115,7 +115,7 @@ export default function Contact() {
                 <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-muted/70">
                   <Phone className="h-3 w-3" aria-hidden /> Phone
                 </div>
-                <a href={`tel:${profile.phone.replace(/\\s/g, "")}`} className="mt-2 block text-sm text-ink/85 hover:text-lime">
+                <a href={`tel:${profile.phone.replace(/\s/g, "")}`} className="mt-2 block text-sm text-ink/85 hover:text-lime">
                   {profile.phone}
                 </a>
               </div>
@@ -124,7 +124,7 @@ export default function Contact() {
                   <Github className="h-3 w-3" aria-hidden /> GitHub
                 </div>
                 <a href={profile.github} target="_blank" rel="noreferrer noopener" className="mt-2 flex items-center gap-1 text-sm text-ink/85 hover:text-lime">
-                  {profile.github.replace(/^https?:\\/\\/github\\.com\\//, "")} <ArrowUpRight className="h-3 w-3" aria-hidden />
+                  {profile.github.replace(/^https?:\/\/github\.com\//, "")} <ArrowUpRight className="h-3 w-3" aria-hidden />
                 </a>
               </div>
               <div className="bg-base p-5">
