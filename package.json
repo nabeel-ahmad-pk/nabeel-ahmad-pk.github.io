@@ -9,7 +9,7 @@
     "deploy:pages": "npm run build:pages && node scripts/deploy-pages.mjs",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "cv": "node scripts/make-cv.mjs",
+    "cv": "node scripts/link-cv.mjs",
     "og": "node scripts/make-og.mjs"
   },
   "dependencies": {
