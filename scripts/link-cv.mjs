@@ -43,17 +43,17 @@ const links = [
   // Page 2: certifications
   {
     page: 1,
-    rect: [62.35, 331.37, 305.29, 339.98],
+    rect: [62.35, 344.77, 305.29, 353.38],
     url: badge("7946235"),
   },
   {
     page: 1,
-    rect: [62.35, 344.77, 295.99, 353.38],
+    rect: [62.35, 358.17, 295.99, 366.78],
     url: badge("7949712"),
   },
   {
     page: 1,
-    rect: [62.35, 358.17, 218.45, 366.78],
+    rect: [62.35, 371.57, 218.45, 380.18],
     url: badge("7950932"),
   },
 ];
@@ -88,7 +88,7 @@ const underlines = [
         "Google Cloud Computing: Cloud Computing Fundamentals",
         9.3,
       ),
-    baseline: 503.8394,
+    baseline: 490.4394,
   },
   {
     page: 1,
@@ -99,13 +99,13 @@ const underlines = [
         "Google Cloud Computing: Infrastructure in Google Cloud",
         9.3,
       ),
-    baseline: 490.4394,
+    baseline: 477.0394,
   },
   {
     page: 1,
     x0: 62.35433,
     x1: 62.35433 + font.widthOfTextAtSize("Google Cloud Computing: Networking", 9.3),
-    baseline: 477.0394,
+    baseline: 463.6394,
   },
 ];
 
