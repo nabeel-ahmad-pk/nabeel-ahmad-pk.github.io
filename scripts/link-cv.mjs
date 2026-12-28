@@ -37,7 +37,7 @@ const links = [
   },
   {
     page: 0,
-    rect: [419.28, 86.39, 528.49, 94.71],
+    rect: [419.28, 86.39, 523.65, 94.71],
     url: LINKEDIN,
   },
   // Page 2: certifications
@@ -68,6 +68,55 @@ pages[0].drawText(CONTACT_TEXT, {
   font,
   color: rgb(0, 0, 0),
 });
+
+// Underline the link text so it reads as a link in the PDF.
+const underlines = [
+  { page: 0, x0: 203.886, x1: 313.56, baseline: 749.0394 },
+  { page: 0, x0: 320.904, x1: 411.939, baseline: 749.0394 },
+  {
+    page: 0,
+    x0: 419.283,
+    x1: 419.283 + font.widthOfTextAtSize("linkedin.com/in/nahmad13", 9),
+    baseline: 749.0394,
+  },
+  {
+    page: 1,
+    x0: 62.35433,
+    x1:
+      62.35433 +
+      font.widthOfTextAtSize(
+        "Google Cloud Computing: Cloud Computing Fundamentals",
+        9.3,
+      ),
+    baseline: 503.8394,
+  },
+  {
+    page: 1,
+    x0: 62.35433,
+    x1:
+      62.35433 +
+      font.widthOfTextAtSize(
+        "Google Cloud Computing: Infrastructure in Google Cloud",
+        9.3,
+      ),
+    baseline: 490.4394,
+  },
+  {
+    page: 1,
+    x0: 62.35433,
+    x1: 62.35433 + font.widthOfTextAtSize("Google Cloud Computing: Networking", 9.3),
+    baseline: 477.0394,
+  },
+];
+
+for (const { page, x0, x1, baseline } of underlines) {
+  pages[page].drawLine({
+    start: { x: x0, y: baseline - 1.7 },
+    end: { x: x1, y: baseline - 1.7 },
+    thickness: 0.5,
+    color: rgb(0, 0, 0),
+  });
+}
 
 for (const { page, rect: [x0, yTop0, x1, yTop1], url } of links) {
   const p = pages[page];
