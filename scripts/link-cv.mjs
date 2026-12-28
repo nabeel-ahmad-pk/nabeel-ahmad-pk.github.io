@@ -13,12 +13,17 @@ const PROFILE =
   "https://www.cloudskillsboost.google/public_profiles/e835a3e6-75ae-4128-bb7e-b9d108a5e938/badges";
 const badge = (id) => `${PROFILE}/${id}`;
 const LINKEDIN = "https://www.linkedin.com/in/nahmad13/";
+const PORTFOLIO = "https://nabeel-ahmad-pk.github.io/";
 
-// The source CV has no LinkedIn entry. Append it to the page 1 contact row,
-// after `github.com/nahmad-cc`, in the same Helvetica 9pt style.
-const CONTACT_X = 414.441;
-const CONTACT_Y = 749.0394;
-const CONTACT_TEXT = "| linkedin.com/in/nahmad13";
+// The source CV has no LinkedIn or portfolio entry. Add them on a second
+// contact line under the page 1 contact row, in the same Helvetica 9pt style.
+const CONTACT_X = 51.35433;
+const CONTACT_Y = 736.8394;
+const CONTACT_TEXT = "linkedin.com/in/nahmad13 | nabeel-ahmad-pk.github.io";
+const LINKEDIN_X0 = 51.35433;
+const LINKEDIN_X1 = 155.71833;
+const PORTFOLIO_X0 = 163.06233;
+const PORTFOLIO_X1 = 269.25333;
 
 // Coordinates come from `pdftotext -bbox` on scripts/cv-source.pdf.
 // They are in top-left origin points; pdf-lib uses bottom-left origin.
@@ -37,8 +42,13 @@ const links = [
   },
   {
     page: 0,
-    rect: [419.28, 86.39, 523.65, 94.71],
+    rect: [51.35, 98.59, 155.72, 106.91],
     url: LINKEDIN,
+  },
+  {
+    page: 0,
+    rect: [163.06, 98.59, 269.25, 106.91],
+    url: PORTFOLIO,
   },
   // Page 2: certifications
   {
@@ -75,9 +85,15 @@ const underlines = [
   { page: 0, x0: 320.904, x1: 411.939, baseline: 749.0394 },
   {
     page: 0,
-    x0: 419.283,
-    x1: 419.283 + font.widthOfTextAtSize("linkedin.com/in/nahmad13", 9),
-    baseline: 749.0394,
+    x0: LINKEDIN_X0,
+    x1: LINKEDIN_X1,
+    baseline: CONTACT_Y,
+  },
+  {
+    page: 0,
+    x0: PORTFOLIO_X0,
+    x1: PORTFOLIO_X1,
+    baseline: CONTACT_Y,
   },
   {
     page: 1,
