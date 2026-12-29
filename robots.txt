@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://nabeel-ahmad-pk.github.io
+Sitemap: https://nabeel-ahmad-pk.github.io/sitemap.xml
