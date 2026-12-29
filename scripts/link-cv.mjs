@@ -37,7 +37,7 @@ const links = [
   },
   {
     page: 0,
-    rect: [320.9, 86.39, 411.94, 94.71],
+    rect: [320.9, 86.39, 437.45, 94.71],
     url: "https://github.com/nabeel-ahmad-pk",
   },
   {
@@ -82,7 +82,7 @@ pages[0].drawText(CONTACT_TEXT, {
 // Underline the link text so it reads as a link in the PDF.
 const underlines = [
   { page: 0, x0: 203.886, x1: 313.56, baseline: 749.0394 },
-  { page: 0, x0: 320.904, x1: 411.939, baseline: 749.0394 },
+  { page: 0, x0: 320.904, x1: 437.454, baseline: 749.0394 },
   {
     page: 0,
     x0: LINKEDIN_X0,
